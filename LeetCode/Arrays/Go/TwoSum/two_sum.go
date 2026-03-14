@@ -8,32 +8,37 @@ import(
 var print = fmt.Printf
 var puts = fmt.Println
 
-type intList list.Int
+type IntList list.IntList
 
 func main() {
   puts("Start Two Sum!")
 
-  list := intList{-1, 3, 4, 2, 2, 9, 6, 0, 8, 5, 3, 7}
+  list := IntList{-1, 3, 4, 2, 2, 9, 6, 0, 8, 5, 3, 7}
 
   //list.find()
 
   target := 9
-  var pairs [][]int
+  // var pairs [][]int
 
   for i := 0; i < len(list); i++ {
-    first_element := list[i]
+    first := list[i]
     sub_list := list[(i + 1):]
 
     for i2 := 0; i2 < len(sub_list); i2++ {
-      second_element := sub_list[i2]
+      second := sub_list[i2]
 
-      if (first_element + second_element) == target {
-        pairs = append(pairs[i],[first_element, second_element])
+      if (first + second) == target {
+        // puts("pairs[i]:", pairs[i])
+        print("first: %d; second: %d. result: %d\n", first, second, (first + second))
+        // puts("first:", first)
+
+        // pairs = append(pairs[i], [first, second])
+
       }
     }
   }
 
-  puts("found pairs:", pairs)
+  // puts("found pairs:", pairs)
   // puts("new list  :", list)
 }
 //

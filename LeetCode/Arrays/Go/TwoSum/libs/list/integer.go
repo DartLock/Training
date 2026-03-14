@@ -11,14 +11,14 @@ type ListTool interface {
 
 type IntList []int
 
-func (list_ptr *Int) Pop() int {
+func (list_ptr *IntList) Pop() int {
   first_el := (*list_ptr)[0]
   *list_ptr = (*list_ptr)[1:]
 
   return first_el
 }
 
-func (list_ptr *Int) PopAt(offset int) int {
+func (list_ptr *IntList) PopAt(offset int) int {
   first_el := (*list_ptr)[offset]
   list_length := len([]int(*list_ptr))
 
@@ -33,7 +33,7 @@ func (list_ptr *Int) PopAt(offset int) int {
   return first_el
 }
 
-func (list_ptr *Int) MoveTo(from_offset, to_offset int) (bool) {
+func (list_ptr *IntList) MoveTo(from_offset, to_offset int) (bool) {
   defer func()  { if err := recover(); err != nil { fmt.Println(err) } }()
 
   list_length := len(*list_ptr)
